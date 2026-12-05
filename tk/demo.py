@@ -1,4 +1,4 @@
-"""The Vizcraft ttk theme's widgets.   Run:  python tk/demo.py [light]   (needs numpy + Pillow for rounded corners)"""
+"""The Vizcraft ttk theme.   Run:  python tk/demo.py [light]   (needs numpy + Pillow for the Vizcraft styles)"""
 import sys
 import tkinter as tk
 from pathlib import Path
@@ -14,45 +14,63 @@ root.title(f"Vizcraft ttk theme ({MODE})")
 vizcraft_ttk.set_theme(root, MODE)
 C = vizcraft_ttk.COLORS[MODE]
 
-f = ttk.Frame(root, padding=16)
+f = ttk.Frame(root, padding=20)
 f.pack(fill="both", expand=True)
+f.columnconfigure(0, weight=1)
+
+# header: wordmark + language switch
 head = ttk.Frame(f)
-head.grid(row=0, column=0, columnspan=2, sticky="w", pady=(0, 10))
-ttk.Label(head, text="vizcraft", foreground=C["text"], font=("Space Grotesk", 20, "bold")).pack(side="left")
-ttk.Label(head, text=".pl", foreground=C["cyan"], font=("Space Grotesk", 20, "bold")).pack(side="left")
+head.grid(row=0, column=0, sticky="ew")
+ttk.Label(head, text="vizcraft", style="Display.TLabel").pack(side="left")
+ttk.Label(head, text=".pl", style="Display.TLabel", foreground=C["cyan"]).pack(side="left")
+lang = tk.StringVar(value="EN")
+seg = ttk.Frame(head, style="Segment.TFrame")
+seg.pack(side="right")
+for code in ("EN", "PL"):
+    ttk.Radiobutton(seg, text=code, value=code, variable=lang, style="Segment.TRadiobutton").pack(side="left")
 
-card = ttk.LabelFrame(f, text=" Report ", padding=(12, 8))
-card.grid(row=1, column=0, sticky="nsew", padx=(0, 12))
-ttk.Label(card, text="Name").grid(row=0, column=0, sticky="w", pady=4)
-ttk.Entry(card, width=24).grid(row=0, column=1, sticky="ew", pady=4)
-ttk.Label(card, text="Period").grid(row=1, column=0, sticky="w", pady=4)
-cb = ttk.Combobox(card, values=("Month", "Quarter", "Year"), state="readonly", width=10)
-cb.set("Quarter")
-cb.grid(row=1, column=1, sticky="w", pady=4)
-ttk.Label(card, text="Sample").grid(row=2, column=0, sticky="w", pady=4)
-ttk.Scale(card, from_=0, to=1, value=0.6).grid(row=2, column=1, sticky="ew", pady=4)
-kind = tk.StringVar(value="a")
-for i, (v, t) in enumerate((("a", "Dashboard"), ("b", "Paginated report"))):
-    ttk.Radiobutton(card, text=t, value=v, variable=kind).grid(row=3 + i, column=0, columnspan=2, sticky="w")
-pdf, auto = tk.BooleanVar(root, True), tk.BooleanVar(root, True)
-ttk.Checkbutton(card, text="Export PDF", variable=pdf).grid(row=5, column=0, columnspan=2, sticky="w", pady=(4, 0))
-ttk.Checkbutton(card, text="Refresh daily", style="Switch.TCheckbutton", variable=auto).grid(
-    row=6, column=0, columnspan=2, sticky="w")
+# tabs as pills
+tab = tk.StringVar(value="Power BI")
+tabs = ttk.Frame(f)
+tabs.grid(row=1, column=0, sticky="w", pady=(16, 8))
+for name in ("Power BI", "Python", "SQL"):
+    ttk.Radiobutton(tabs, text=name, value=name, variable=tab, style="Pill.TRadiobutton").pack(side="left", padx=(0, 4))
 
-right = ttk.LabelFrame(f, text=" Datasets ", padding=(12, 8))
-right.grid(row=1, column=1, sticky="nsew")
-tree = ttk.Treeview(right, show="tree", height=6)
-for n in ("sales.parquet", "inventory.csv", "finance.xlsx", "calendar.csv"):
-    tree.insert("", "end", text=n)
-tree.pack(fill="both", expand=True)
-pb = ttk.Progressbar(right, value=65)
-pb.pack(fill="x", pady=(10, 0))
+# section title + gradient underline
+ttk.Label(f, text="PROJECTS", style="Title.TLabel").grid(row=2, column=0, sticky="w", pady=(8, 4))
+vizcraft_ttk.underline(f).grid(row=3, column=0, sticky="w", pady=(0, 12))
 
+# KPI cards: the active one has the gradient outline
+cards = ttk.Frame(f)
+cards.grid(row=4, column=0, sticky="ew")
+cards.columnconfigure((0, 1), weight=1, uniform="c")
+for col, (active, label, value, delta, dstyle) in enumerate((
+        (True, "Dashboards", "[NN]", "▲ [x]% vs last year", "Card.Positive.TLabel"),
+        (False, "Load time", "[NN]", "▼ [x]% · slower", "Card.Negative.TLabel"))):
+    card = vizcraft_ttk.card(cards, active=active)
+    card.grid(row=0, column=col, sticky="nsew", padx=(0, 8) if col == 0 else (8, 0))
+    ttk.Label(card, text=label, style="Card.Muted.TLabel").pack(anchor="w")
+    ttk.Label(card, text=value, style="Card.Kpi.TLabel").pack(anchor="w")
+    ttk.Label(card, text=delta, style=dstyle).pack(anchor="w")
+
+# tags, a field and the progress bar
+tags = ttk.Frame(f)
+tags.grid(row=5, column=0, sticky="w", pady=(14, 10))
+for text, style in (("DAX", "Tag.TLabel"), ("Power Query", "Tag.Cyan.TLabel"), ("SQL", "Tag.Green.TLabel"),
+                    ("Python", "Tag.Amber.TLabel")):
+    ttk.Label(tags, text=text, style=style).pack(side="left", padx=(0, 6))
+ttk.Label(f, text="Email", style="Muted.TLabel").grid(row=6, column=0, sticky="w")
+email = ttk.Entry(f)
+email.insert(0, "name@company.com")
+email.grid(row=7, column=0, sticky="ew", pady=(4, 12))
+ttk.Progressbar(f, value=65).grid(row=8, column=0, sticky="ew")
+
+# actions
 act = ttk.Frame(f)
-act.grid(row=2, column=0, columnspan=2, sticky="ew", pady=(12, 0))
-ttk.Button(act, text="Open…").pack(side="left")
-ttk.Button(act, text="Cancel", state="disabled").pack(side="left", padx=8)
-ttk.Button(act, text="Publish", style="Accent.TButton").pack(side="right")
+act.grid(row=9, column=0, sticky="ew", pady=(14, 0))
+ttk.Button(act, text="Open portfolio", style="Secondary.TButton").pack(side="left")
+ttk.Button(act, text="Cancel", style="Secondary.TButton", state="disabled").pack(side="left", padx=6)
+ttk.Button(act, text="Download CV", style="Primary.TButton").pack(side="right")
 
 if "--shot" in sys.argv:   # save a screenshot and quit
     def shot():

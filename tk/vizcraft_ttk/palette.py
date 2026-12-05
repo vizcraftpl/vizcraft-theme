@@ -1,0 +1,7 @@
+"""Vizcraft theme - generated from tokens.json by build.py, do not edit by hand. The palette for vizcraft_ttk's own widgets and your canvases."""
+COLORS = {
+    "dark": {"bg": "#0D1117", "surface": "#161B22", "surfaceHi": "#1C2128", "surfaceTop": "#262C36", "border": "#30363D", "controlBorder": "#828B95", "text": "#E6EDF3", "muted": "#8B949E", "faint": "#828B95", "magenta": "#AD1457", "magentaText": "#F0479F", "magentaBright": "#E91E8C", "magentaButton": "#C2185B", "magentaDeep": "#880E4F", "cyan": "#00BCD4", "green": "#3FB950", "amber": "#D29922", "focus": "#00BCD4", "positive": "#3FB950", "negative": "#FF7B72", "onAccent": "#FFFFFF"},
+    "light": {"bg": "#F6F8FA", "surface": "#FFFFFF", "surfaceHi": "#F6F8FA", "surfaceTop": "#EAEEF2", "border": "#D0D7DE", "controlBorder": "#656D76", "text": "#1F2328", "muted": "#59636E", "faint": "#656D76", "magenta": "#AD1457", "magentaText": "#AD1457", "magentaBright": "#C2185B", "magentaButton": "#C2185B", "magentaDeep": "#880E4F", "cyan": "#007A87", "green": "#1A7F37", "amber": "#9A6700", "focus": "#007A87", "positive": "#1A7F37", "negative": "#CF222E", "onAccent": "#FFFFFF"},
+}
+DATA = {"dark": ['#E91E8C', '#00A5BB', '#C78B18', '#4CAF7A', '#8B949E'], "light": ['#C2185B', '#0090A0', '#A86F00', '#2E9A5E', '#8C959F']}
+SEQUENTIAL = {"dark": ['#8A2F60', '#B12F74', '#D6408A', '#EF72AD', '#FBB6D5'], "light": ['#EE8DBA', '#E05A98', '#C2185B', '#96114A', '#6A0B34']}
