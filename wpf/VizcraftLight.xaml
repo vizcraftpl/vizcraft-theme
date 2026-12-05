@@ -15,13 +15,13 @@
     <Color x:Key="VzMutedColor">#59636E</Color>
     <Color x:Key="VzFaintColor">#656D76</Color>
     <Color x:Key="VzMagentaColor">#AD1457</Color>
-    <Color x:Key="VzMagentaTextColor">#AD1457</Color>
-    <Color x:Key="VzMagentaBrightColor">#C2185B</Color>
-    <Color x:Key="VzMagentaButtonColor">#C2185B</Color>
+    <Color x:Key="VzMagentaTextColor">#F0479F</Color>
+    <Color x:Key="VzMagentaBrightColor">#E91E8C</Color>
+    <Color x:Key="VzMagentaButtonColor">#E91E8C</Color>
     <Color x:Key="VzMagentaDeepColor">#880E4F</Color>
-    <Color x:Key="VzCyanColor">#007A87</Color>
-    <Color x:Key="VzGreenColor">#1A7F37</Color>
-    <Color x:Key="VzAmberColor">#9A6700</Color>
+    <Color x:Key="VzCyanColor">#00BCD4</Color>
+    <Color x:Key="VzGreenColor">#3FB950</Color>
+    <Color x:Key="VzAmberColor">#D29922</Color>
     <Color x:Key="VzFocusColor">#007A87</Color>
     <Color x:Key="VzPositiveColor">#1A7F37</Color>
     <Color x:Key="VzNegativeColor">#CF222E</Color>
@@ -48,18 +48,18 @@
     <SolidColorBrush x:Key="VzNegativeBrush" Color="{StaticResource VzNegativeColor}"/>
     <SolidColorBrush x:Key="VzOnAccentBrush" Color="{StaticResource VzOnAccentColor}"/>
     <LinearGradientBrush x:Key="VzButtonBrush" StartPoint="0,0" EndPoint="1,1">
-        <GradientStop Color="#C2185B" Offset="0"/>
+        <GradientStop Color="#E91E8C" Offset="0"/>
         <GradientStop Color="#AD1457" Offset="0.55"/>
         <GradientStop Color="#880E4F" Offset="1"/>
     </LinearGradientBrush>
     <LinearGradientBrush x:Key="VzBrandBrush" StartPoint="0,0.5" EndPoint="1,0.5">
-        <GradientStop Color="#C2185B" Offset="0"/>
-        <GradientStop Color="#007A87" Offset="1"/>
+        <GradientStop Color="#E91E8C" Offset="0"/>
+        <GradientStop Color="#00BCD4" Offset="1"/>
     </LinearGradientBrush>
     <LinearGradientBrush x:Key="VzHighlightBrush" StartPoint="0,0" EndPoint="1,1">
-        <GradientStop Color="#C2185B" Offset="0"/>
-        <GradientStop Color="#007A87" Offset="0.5"/>
-        <GradientStop Color="#9A6700" Offset="1"/>
+        <GradientStop Color="#E91E8C" Offset="0"/>
+        <GradientStop Color="#00BCD4" Offset="0.5"/>
+        <GradientStop Color="#D29922" Offset="1"/>
     </LinearGradientBrush>
     <CornerRadius x:Key="VzControlRadius">10</CornerRadius>
     <CornerRadius x:Key="VzCardRadius">12</CornerRadius>
@@ -97,7 +97,7 @@
         <Setter Property="BorderThickness" Value="1.5"/>
         <Setter Property="Effect">
             <Setter.Value>
-                <DropShadowEffect Color="#C2185B" BlurRadius="18" ShadowDepth="0" Opacity="0.35"/>
+                <DropShadowEffect Color="#E91E8C" BlurRadius="18" ShadowDepth="0" Opacity="0.35"/>
             </Setter.Value>
         </Setter>
     </Style>
@@ -148,7 +148,7 @@
                     <Border x:Name="bd" Background="{StaticResource VzButtonBrush}" CornerRadius="{StaticResource VzControlRadius}"
                             BorderBrush="Transparent" BorderThickness="2" Padding="{TemplateBinding Padding}" SnapsToDevicePixels="True">
                         <Border.Effect>
-                            <DropShadowEffect Color="#C2185B" BlurRadius="18" ShadowDepth="0" Opacity="0.45"/>
+                            <DropShadowEffect Color="#E91E8C" BlurRadius="18" ShadowDepth="0" Opacity="0.45"/>
                         </Border.Effect>
                         <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
                     </Border>

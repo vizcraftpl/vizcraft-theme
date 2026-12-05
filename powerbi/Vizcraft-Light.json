@@ -1,10 +1,10 @@
 {
   "name": "Vizcraft Light",
   "dataColors": [
-    "#C2185B",
-    "#0090A0",
-    "#A86F00",
-    "#2E9A5E",
+    "#E91E8C",
+    "#00A5BB",
+    "#C78B18",
+    "#4CAF7A",
     "#8C959F"
   ],
   "foreground": "#1F2328",
@@ -15,7 +15,7 @@
   "backgroundNeutral": "#D0D7DE",
   "backgroundDark": "#F6F8FA",
   "tableAccent": "#AD1457",
-  "hyperlink": "#AD1457",
+  "hyperlink": "#F0479F",
   "visitedHyperlink": "#880E4F",
   "good": "#1A7F37",
   "neutral": "#59636E",

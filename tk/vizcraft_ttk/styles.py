@@ -175,7 +175,7 @@ def apply(root, style, theme, mode, C, scale, families, bg=None):
 
     # ------------------------------------------------------------------ buttons: rounded rectangles, actions
     BW, BH, R, M = px(220), px(40), px(10), px(8)
-    glow_c = C["magentaBright"] if dark else C["magenta"]
+    glow_c = C["magentaBright"]
     grad = [C["magentaButton"], C["magenta"], C["magentaDeep"]]
     lighter = [_mix(c, "#FFFFFF", 0.1) for c in grad]
     darker = [_mix(c, "#000000", 0.12) for c in grad]
@@ -275,8 +275,8 @@ def apply(root, style, theme, mode, C, scale, families, bg=None):
     for accent, suffix in (("magenta", ""), ("cyan", "Cyan."), ("green", "Green."), ("amber", "Amber.")):
         col = C[accent]
         text = C["magentaText"] if accent == "magenta" else col
-        tag = img(f"tag_{accent}", box(px(160), TH, TH // 2, fill=col, fill_alpha=0.15 if dark else 0.08,
-                                         border=col, border_alpha=0.3, bw=max(1, scale)))
+        tag = img(f"tag_{accent}", box(px(160), TH, TH // 2, fill=col, fill_alpha=0.15 if dark else 0.1,
+                                         border=col, border_alpha=0.3 if dark else 0.35, bw=max(1, scale)))
         el = f"Vz.Tag.{accent}"
         style.element_create(el, "image", tag, border=TH // 2, sticky="nsew", width=1, height=1, padding=0)
         for prefix, back in (("", bg), ("Card.", on_card)):

@@ -9,7 +9,7 @@ from PySide6.QtWidgets import (QApplication, QCheckBox, QComboBox, QFrame, QGrid
 
 HERE = Path(__file__).resolve().parent
 MODE = "light" if "light" in sys.argv[1:] else "dark"
-CYAN = {"dark": "#00BCD4", "light": "#007A87"}[MODE]
+CYAN = "#00BCD4"
 app = QApplication(sys.argv)
 QDir.addSearchPath("vizcraft", str(HERE / "icons" / MODE))   # the tick and arrow images the stylesheet uses
 app.setStyleSheet((HERE / f"vizcraft-{MODE}.qss").read_text(encoding="utf-8"))

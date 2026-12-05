@@ -22,7 +22,7 @@ SEQ = {t: [c.upper() for c in T["theme"][t]["sequential"]["$value"]] for t in TH
 R = {k: int(v["$value"].removesuffix("px")) for k, v in T["radius"].items()}
 FONTS = {k: v["$value"] for k, v in T["font"].items()}
 GRAD = {k: v["$value"] for k, v in T["gradient"].items()}
-VERSION = "1.0.0"
+VERSION = "1.1.0"
 HEADER = "Vizcraft Theme - generated from tokens.json by build.py, do not edit by hand. Copyright 2026 Vizcraft.pl Jacek Jabłonowski. SPDX-License-Identifier: Apache-2.0"
 
 
@@ -104,8 +104,8 @@ def css_vars(t):
         "positive": c["positive"], "negative": c["negative"], "on-accent": c["onAccent"],
     }
     for n in ("magenta", "cyan", "green", "amber"):
-        v[f"{n}-tint"] = a(c[n], 0.15 if dark else 0.08)
-        v[f"{n}-line"] = a(c[n], 0.3)
+        v[f"{n}-tint"] = a(c[n], 0.15 if dark else 0.1)
+        v[f"{n}-line"] = a(c[n], 0.3 if dark else 0.35)
     v.update({f"data-{i + 1}": x for i, x in enumerate(DATA[t])})
     v["data-axis"] = "rgb(255 255 255 / 0.15)" if dark else c["border"]
     v.update({f"seq-{i + 1}": x for i, x in enumerate(SEQ[t])})
@@ -116,9 +116,9 @@ def css_vars(t):
         v["glow-button"] = f"0 0 18px -2px {a(c['magentaBright'], .45)}"
     else:
         v["panel-highlight"] = "none"
-        v["glow-active-a"] = f"0 6px 18px -8px {a(c['magenta'], .45)}"
+        v["glow-active-a"] = f"0 6px 18px -8px {a(c['magentaBright'], .45)}"
         v["glow-active-b"] = f"0 6px 22px -6px {a(c['cyan'], .4)}"
-        v["glow-button"] = f"0 6px 16px -6px {a(c['magenta'], .55)}"
+        v["glow-button"] = f"0 6px 16px -6px {a(c['magentaBright'], .5)}"
     return "\n".join(f"  --vz-{k}: {x};" for k, x in v.items())
 
 
@@ -749,7 +749,7 @@ class PrimaryButton extends StatelessWidget {{
   @override
   Widget build(BuildContext context) {{
     final enabled = onPressed != null;
-    final glow = dark ? VizcraftDark.magentaBright : VizcraftLight.magenta;
+    final glow = dark ? VizcraftDark.magentaBright : VizcraftLight.magentaBright;
     return Opacity(
       opacity: enabled ? 1 : 0.4,
       child: DecoratedBox(
