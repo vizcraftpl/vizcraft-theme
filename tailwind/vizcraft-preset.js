@@ -1,4 +1,4 @@
-// Vizcraft theme - generated from tokens.json by build.py, do not edit by hand.
+// Vizcraft Theme - generated from tokens.json by build.py, do not edit by hand. Copyright 2026 Vizcraft.pl Jacek Jabłonowski. SPDX-License-Identifier: Apache-2.0
 // Tailwind CSS v3:  module.exports = { presets: [require('./vizcraft-preset.js')], ... }
 // Colours are CSS variables, so they follow data-theme="dark" / "light": also load tailwind/vizcraft-vars.css. Classes: bg-vz-bg, text-vz-magenta-text, border-vz-border,
 // rounded-vz-card, bg-vz-brand, shadow-vz-glow, font-vz ...
