@@ -25,7 +25,7 @@ OUT = Path(__file__).resolve().parent / "vizcraft_ttk" / "tcl"
 MAGENTA_HUE = 330 / 360     # between #E91E8C and #C2185B
 # multiplier that turns a grey of lightness L into Vizcraft's blue-grey at that level (#0D1117 is 13:17:23)
 TINT = {"dark": np.array([0.74, 0.96, 1.30]), "light": np.array([0.97, 0.99, 1.03])}
-ACCENT = {"dark": "#C2185B", "light": "#AD1457"}   # white text on both passes 4.5:1
+ACCENT = {"dark": "#C2185B", "light": "#AD1457"}   # Accent.TButton fills: white text on both passes 4.5:1
 SELBG = {"dark": "#AD1457", "light": "#AD1457"}
 VMAX = {"dark": 0.76, "light": 0.74}   # cap on the recoloured accent's brightness: white text stays 4.5:1+
 

@@ -48,20 +48,20 @@ class VizcraftLight {
   static const muted = Color(0xFF59636E);
   static const faint = Color(0xFF656D76);
   static const magenta = Color(0xFFAD1457);
-  static const magentaText = Color(0xFFAD1457);
-  static const magentaBright = Color(0xFFC2185B);
-  static const magentaButton = Color(0xFFC2185B);
+  static const magentaText = Color(0xFFF0479F);
+  static const magentaBright = Color(0xFFE91E8C);
+  static const magentaButton = Color(0xFFE91E8C);
   static const magentaDeep = Color(0xFF880E4F);
-  static const cyan = Color(0xFF007A87);
-  static const green = Color(0xFF1A7F37);
-  static const amber = Color(0xFF9A6700);
+  static const cyan = Color(0xFF00BCD4);
+  static const green = Color(0xFF3FB950);
+  static const amber = Color(0xFFD29922);
   static const focus = Color(0xFF007A87);
   static const positive = Color(0xFF1A7F37);
   static const negative = Color(0xFFCF222E);
   static const onAccent = Color(0xFFFFFFFF);
 
   /// Chart series in fixed order; the last is Other.
-  static const data = <Color>[Color(0xFFC2185B), Color(0xFF0090A0), Color(0xFFA86F00), Color(0xFF2E9A5E), Color(0xFF8C959F)];
+  static const data = <Color>[Color(0xFFE91E8C), Color(0xFF00A5BB), Color(0xFFC78B18), Color(0xFF4CAF7A), Color(0xFF8C959F)];
   /// Magenta ramp for heatmaps, low to high.
   static const sequential = <Color>[Color(0xFFEE8DBA), Color(0xFFE05A98), Color(0xFFC2185B), Color(0xFF96114A), Color(0xFF6A0B34)];
   static const brand = LinearGradient(colors: [magentaBright, cyan]);
@@ -208,7 +208,7 @@ class PrimaryButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final enabled = onPressed != null;
-    final glow = dark ? VizcraftDark.magentaBright : VizcraftLight.magenta;
+    final glow = dark ? VizcraftDark.magentaBright : VizcraftLight.magentaBright;
     return Opacity(
       opacity: enabled ? 1 : 0.4,
       child: DecoratedBox(

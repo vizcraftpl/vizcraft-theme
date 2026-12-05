@@ -16,7 +16,7 @@ axes.grid.axis: y
 axes.axisbelow: True
 axes.spines.top: False
 axes.spines.right: False
-axes.prop_cycle: cycler('color', ['C2185B', '0090A0', 'A86F00', '2E9A5E'])
+axes.prop_cycle: cycler('color', ['E91E8C', '00A5BB', 'C78B18', '4CAF7A'])
 grid.color: D0D7DE
 grid.linewidth: 0.8
 xtick.color: 656D76

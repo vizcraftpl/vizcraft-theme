@@ -39,21 +39,25 @@ The values match the Vizcraft design system in [vizcraftpl/design-systems](https
 | `muted` | `#8B949E` | `#59636E` | Secondary text |
 | `faint` | `#828B95` | `#656D76` | Dates, axis labels, placeholders |
 | `magenta` | `#AD1457` | `#AD1457` | Brand fill: badges, selected items, lines |
-| `magentaText` | `#F0479F` | `#AD1457` | Links, section titles, the secondary button |
-| `magentaBright` | `#E91E8C` | `#C2185B` | Gradient stops, graphics only |
-| `cyan` / `green` / `amber` | `#00BCD4` / `#3FB950` / `#D29922` | `#007A87` / `#1A7F37` / `#9A6700` | Accents 2-4 |
+| `magentaText` | `#F0479F` | `#F0479F` | Links, section titles, the secondary button |
+| `magentaBright` | `#E91E8C` | `#E91E8C` | Gradient stops, button gradient, graphics |
+| `cyan` / `green` / `amber` | `#00BCD4` / `#3FB950` / `#D29922` | `#00BCD4` / `#3FB950` / `#D29922` | Accents 2-4 |
 | `focus` | `#00BCD4` | `#007A87` | Keyboard focus ring only |
 | `positive` / `negative` | `#3FB950` / `#FF7B72` | `#1A7F37` / `#CF222E` | Status, always with ▲ / ▼ / ✕ and a word |
 
-- **Contrast:** every text colour passes 4.5:1 on `bg`, `surface` and `surfaceHi` in its theme. White on `magenta` is 6.9:1.
+- **Accents:** both themes use the same bright accents, so the brand looks the same in light and dark. Only `magenta` (fills), `focus` and the status colours keep deeper shades on light.
+- **Contrast:**
+  - Dark: every text colour passes 4.5:1. White on `magenta` is 6.9:1.
+  - Light: `text`, `muted` and `faint` pass, and so do `focus` and the status colours. The bright accents don't pass as text on white: `magentaText` is 3.4:1, `cyan` 2.3:1, `green` and `amber` 2.5:1, and the primary button's white label drops to 4.2:1 at its bright end.
+  - So on light, use accent colours for large titles, outlines, fills and graphics, and keep small body text in `text` / `muted`. In print, PDFs and decks, check small coloured text before you ship it.
 - **Gradients:**
   - Brand: `magentaBright → cyan`, left to right. Used on the section underline, timeline and progress bars.
   - Button: `magentaButton → magenta → magentaDeep` at 135°. Used on the primary button.
   - Highlight: `magentaBright → cyan → amber`. On the web it's the rotating border of the active item; elsewhere it's a still outline.
 - **Chart series**, in fixed order (the 5th is Other):
   - Dark: `#E91E8C #00A5BB #C78B18 #4CAF7A #8B949E`.
-  - Light: `#C2185B #0090A0 #A86F00 #2E9A5E #8C959F`.
-  - Both were checked for colour-blind separation. The closest pair needs a legend and direct labels, so always use them.
+  - Light: the same, `#E91E8C #00A5BB #C78B18 #4CAF7A`, with `#8C959F` for Other.
+  - The series were checked for colour-blind separation. The closest pair needs a legend and direct labels, so always use them. On light they're about 3:1 against the card: bars read fine, but keep lines at 2 px or more.
 - **Heatmaps:** a five-step magenta ramp, low to high.
   - Dark: `#8A2F60` to `#FBB6D5`.
   - Light: `#EE8DBA` to `#6A0B34`.
