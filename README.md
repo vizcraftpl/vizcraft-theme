@@ -228,4 +228,6 @@ The Tk theme in `tk/` is the exception: its colours are baked into Sun Valley's 
 
 Copyright 2026 Vizcraft.pl Jacek Jabłonowski, licensed under the [Apache License 2.0](LICENSE).
 
+"Vizcraft" and the Bar V logo are trademarks of Vizcraft.pl Jacek Jabłonowski and are not licensed under Apache-2.0.
+
 The Tk theme in `tk/vizcraft_ttk/tcl` is a modified version of the Sun Valley ttk theme by rdbende. Sun Valley is under the MIT licence; see [NOTICE](NOTICE).

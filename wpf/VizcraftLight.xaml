@@ -1,4 +1,4 @@
-<!-- Vizcraft theme - generated from tokens.json by build.py, do not edit by hand.
+<!-- Vizcraft Theme - generated from tokens.json by build.py, do not edit by hand. Copyright 2026 Vizcraft.pl Jacek Jabłonowski. SPDX-License-Identifier: Apache-2.0
      WPF: add to App.xaml  <ResourceDictionary Source="VizcraftLight.xaml"/>  (inside Application.Resources /
      ResourceDictionary.MergedDictionaries); swap the file to switch themes. Implicit styles cover Window, Button,
      TextBox, ComboBox, CheckBox, ProgressBar, ToolTip; keyed: VzPrimaryButton, VzCard (Border), VzActiveCard (Border),

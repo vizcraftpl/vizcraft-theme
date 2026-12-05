@@ -1,4 +1,4 @@
-/* Vizcraft theme - generated from tokens.json by build.py, do not edit by hand.
+/* Vizcraft Theme - generated from tokens.json by build.py, do not edit by hand. Copyright 2026 Vizcraft.pl Jacek Jabłonowski. SPDX-License-Identifier: Apache-2.0
    Qt Widgets (PySide/PyQt/C++): app.setStyleSheet(open('vizcraft-light.qss').read())
    Icons (checkbox tick, combo arrow): QDir.addSearchPath('vizcraft', '<path to>/qt/icons/light') first
    Extras: btn.setProperty('primary', True) for the gradient button, frame.setProperty('card', True),

@@ -1,4 +1,4 @@
-/* Vizcraft theme - generated from tokens.json by build.py, do not edit by hand.
+/* Vizcraft Theme - generated from tokens.json by build.py, do not edit by hand. Copyright 2026 Vizcraft.pl Jacek Jabłonowski. SPDX-License-Identifier: Apache-2.0
    Use: <link rel="stylesheet" href="vizcraft.css"> and class="vz" on <body> (or any container).
    Dark by default; data-theme="light" on <html> or any container switches that subtree to light. */
 @import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;700&display=swap");

@@ -1,4 +1,4 @@
-// Vizcraft theme - generated from tokens.json by build.py, do not edit by hand.
+// Vizcraft Theme - generated from tokens.json by build.py, do not edit by hand. Copyright 2026 Vizcraft.pl Jacek Jabłonowski. SPDX-License-Identifier: Apache-2.0
 // Jetpack Compose (Material 3). Copy into your app, change the package, wrap your UI in VizcraftTheme { }.
 package pl.vizcraft.theme
 

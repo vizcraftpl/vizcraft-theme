@@ -23,7 +23,7 @@ R = {k: int(v["$value"].removesuffix("px")) for k, v in T["radius"].items()}
 FONTS = {k: v["$value"] for k, v in T["font"].items()}
 GRAD = {k: v["$value"] for k, v in T["gradient"].items()}
 VERSION = "1.0.0"
-HEADER = "Vizcraft theme - generated from tokens.json by build.py, do not edit by hand"
+HEADER = "Vizcraft Theme - generated from tokens.json by build.py, do not edit by hand. Copyright 2026 Vizcraft.pl Jacek Jabłonowski. SPDX-License-Identifier: Apache-2.0"
 
 
 def rgb(h):
@@ -130,7 +130,7 @@ def css():
                           f"  --vz-font-display: {font_stack('display')};", f"  --vz-font-sans: {font_stack('sans')};",
                           f"  --vz-font-mono: {font_stack('mono')};"])
     write("css/vizcraft.css", f"""
-/* {HEADER}.
+/* {HEADER}
    Use: <link rel="stylesheet" href="vizcraft.css"> and class="vz" on <body> (or any container).
    Dark by default; data-theme="light" on <html> or any container switches that subtree to light. */
 @import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;700&display=swap");
@@ -278,7 +278,7 @@ def scss():
         return ",\n".join(f'    "{kebab(k)}": {v}' for k, v in C[t].items())
     rs = "\n".join(f"$vz-radius-{k}: {v}px !default;" for k, v in R.items())
     write("scss/_vizcraft.scss", f"""
-// {HEADER}.
+// {HEADER}
 // Use: @use "vizcraft" as vz;  then vz.color("magenta-text"), vz.color("surface", light), @include vz.highlight-border;
 @use "sass:map";
 
@@ -340,7 +340,7 @@ def tailwind():
     rads = ",\n".join(f"        'vz-{k}': '{v}px'" for k, v in R.items())
     fam = lambda n: "[" + ", ".join(f"'{f}'" for f in FONTS[n]) + "]"
     write("tailwind/vizcraft-preset.js", f"""
-// {HEADER}.
+// {HEADER}
 // Tailwind CSS v3:  module.exports = {{ presets: [require('./vizcraft-preset.js')], ... }}
 // Colours are CSS variables, so they follow data-theme="dark" / "light": also load tailwind/vizcraft-vars.css. Classes: bg-vz-bg, text-vz-magenta-text, border-vz-border,
 // rounded-vz-card, bg-vz-brand, shadow-vz-glow, font-vz ...
@@ -378,7 +378,7 @@ module.exports = {{
     v4d = "\n".join(f"  --color-vz-data-{i + 1}: var(--vz-data-{i + 1});" for i in range(len(DATA["dark"])))
     v4r = "\n".join(f"  --radius-vz-{k}: {v}px;" for k, v in R.items())
     write("tailwind/vizcraft.css", f"""
-/* {HEADER}.
+/* {HEADER}
    Tailwind CSS v4:  @import "tailwindcss";  @import "./vizcraft.css";
    Dark by default; data-theme="light" on any element switches it. Classes: bg-vz-bg, text-vz-magenta-text,
    border-vz-border, rounded-vz-card, bg-vz-brand, shadow-vz-glow, font-vz ... */
@@ -408,7 +408,7 @@ module.exports = {{
 """)
     # the v3 preset reads the same --vz-tw-* variables
     write("tailwind/vizcraft-vars.css", f"""
-/* {HEADER}.
+/* {HEADER}
    Tailwind CSS v3: the colour variables the preset points at. Load once, e.g. @import "./vizcraft-vars.css"; */
 :root, [data-theme="dark"] {{
 {tw_vars("dark")}
@@ -520,7 +520,7 @@ object Vizcraft{pascal(t)} : VizcraftPalette {{
     )
 }}"""
     write("compose/VizcraftTheme.kt", f"""
-// {HEADER}.
+// {HEADER}
 // Jetpack Compose (Material 3). Copy into your app, change the package, wrap your UI in VizcraftTheme {{ }}.
 package pl.vizcraft.theme
 
@@ -723,7 +723,7 @@ ThemeData vizcraft{pascal(t)}Theme() {{
   );
 }}"""
     write("flutter/vizcraft_theme.dart", f"""
-// {HEADER}.
+// {HEADER}
 // Flutter (Material 3):  MaterialApp(theme: vizcraftLightTheme(), darkTheme: vizcraftDarkTheme(), themeMode: ThemeMode.dark, ...)
 import 'package:flutter/material.dart';
 {cls("dark")}
@@ -868,7 +868,7 @@ QLabel { background: transparent; }
 
 def qt_write():
     for t in THEMES:
-        write(f"qt/vizcraft-{t}.qss", f"/* {HEADER}.\n   Qt Widgets (PySide/PyQt/C++): app.setStyleSheet(open('vizcraft-{t}.qss').read())\n"
+        write(f"qt/vizcraft-{t}.qss", f"/* {HEADER}\n   Qt Widgets (PySide/PyQt/C++): app.setStyleSheet(open('vizcraft-{t}.qss').read())\n"
               f"   Icons (checkbox tick, combo arrow): QDir.addSearchPath('vizcraft', '<path to>/qt/icons/{t}') first\n"
               "   Extras: btn.setProperty('primary', True) for the gradient button, frame.setProperty('card', True),\n"
               "   label.setProperty('title', True) for a magenta section title */\n" + fill(QSS, t, _qss_rgba))
@@ -886,7 +886,7 @@ def wpf():
         b = grad("button", t)
         br = grad("brand", t)
         hl = grad("highlight", t)
-        write(f"wpf/Vizcraft{pascal(t)}.xaml", f"""<!-- {HEADER}.
+        write(f"wpf/Vizcraft{pascal(t)}.xaml", f"""<!-- {HEADER}
      WPF: add to App.xaml  <ResourceDictionary Source="Vizcraft{pascal(t)}.xaml"/>  (inside Application.Resources /
      ResourceDictionary.MergedDictionaries); swap the file to switch themes. Implicit styles cover Window, Button,
      TextBox, ComboBox, CheckBox, ProgressBar, ToolTip; keyed: VzPrimaryButton, VzCard (Border), VzActiveCard (Border),
@@ -1255,7 +1255,7 @@ def matplotlib():
         cyc = ", ".join(f"'{x[1:]}'" for x in DATA[t][:4])
         s = lambda n: C[t][n][1:]
         write(f"matplotlib/vizcraft-{t}.mplstyle", f"""
-# {HEADER}.
+# {HEADER}
 # matplotlib:  plt.style.use("path/to/vizcraft-{t}.mplstyle")
 # Series follow the fixed order magenta, cyan, amber, green; use {DATA[t][4]} for Other.
 figure.facecolor: {s("bg")}
