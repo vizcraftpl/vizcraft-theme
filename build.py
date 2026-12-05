@@ -2,7 +2,7 @@
 python build.py --check   only checks that the generated files match tokens.json (exit code 1 if not).
 
 Templates use @name@ for a colour (#RRGGBB), @name/0.4@ for it with alpha in the target's own notation, and
-@r:card@ for a radius in px. tk/ has its own generator, tk/make_tk_theme.py; preview/ uses css/.
+@r:card@ for a radius in px. tk/vizcraft_ttk/tcl has its own generator, tk/make_tk_theme.py; preview/ uses css/.
 """
 import json
 import re
@@ -1294,6 +1294,21 @@ font.sans-serif: Inter, Segoe UI, DejaVu Sans, Arial, sans-serif
 """)
 
 
+# --------------------------------------------------------------------------------------------------- Tk palette
+def tk_palette():
+    def d(t):
+        return "{" + ", ".join(f'"{k}": "{v}"' for k, v in C[t].items()) + "}"
+    write("tk/vizcraft_ttk/palette.py", f'''
+"""{HEADER}. The palette for vizcraft_ttk's own widgets and your canvases."""
+COLORS = {{
+    "dark": {d("dark")},
+    "light": {d("light")},
+}}
+DATA = {{"dark": {DATA["dark"]}, "light": {DATA["light"]}}}
+SEQUENTIAL = {{"dark": {SEQ["dark"]}, "light": {SEQ["light"]}}}
+''')
+
+
 if __name__ == "__main__":
     css()
     scss()
@@ -1305,6 +1320,7 @@ if __name__ == "__main__":
     wpf()
     vscode()
     matplotlib()
+    tk_palette()
     if CHECK:
         print("out of date: " + ", ".join(STALE) if STALE else "all generated files match tokens.json")
         sys.exit(1 if STALE else 0)

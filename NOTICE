@@ -9,7 +9,10 @@ Licensed under the Apache License, Version 2.0 (see LICENSE).
 tk/vizcraft_ttk/tcl is a modified version of the Sun Valley ttk theme (https://github.com/rdbende/Sun-Valley-ttk-theme):
 recoloured, renamed to vizcraft-dark and vizcraft-light, and given variable corner sizes (see tk/vizcraft_ttk/rounding.py).
 tk/vizcraft_ttk/rounding.py comes from the GlowJob theme (https://github.com/vizcraftpl/glowjob-theme), same author and licence.
-Its licence:
+tk/vizcraft_ttk/fonts contains static instances of Inter (https://github.com/rsms/inter) and Space Grotesk
+(https://github.com/floriankarsten/space-grotesk), both under the SIL Open Font License 1.1: see the OFL-*.txt files there.
+
+Sun Valley's licence:
 
 MIT License
 

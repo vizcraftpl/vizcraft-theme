@@ -115,16 +115,33 @@ Power BI Desktop: **View › Themes › Browse for themes** and pick `powerbi/Vi
 
 ```python
 import tkinter as tk
+from tkinter import ttk
 import vizcraft_ttk                 # copy tk/vizcraft_ttk next to your code
 
 vizcraft_ttk.enable_dpi_awareness()  # Windows: sharp at 125-200 %
 root = tk.Tk()
 vizcraft_ttk.set_theme(root)         # or set_theme(root, "light"); call again to switch
+
+ttk.Label(root, text="PROJECTS", style="Title.TLabel").pack(anchor="w")
+vizcraft_ttk.underline(root).pack(anchor="w")
+card = vizcraft_ttk.card(root, active=True)          # gradient outline + glow
+ttk.Label(card, text="Dashboards", style="Card.Muted.TLabel").pack(anchor="w")
+ttk.Label(card, text="128", style="Card.Kpi.TLabel").pack(anchor="w")
+card.pack(fill="x")
+ttk.Button(root, text="Download CV", style="Primary.TButton").pack(side="right")
 ```
 
-It's based on [Sun Valley](https://github.com/rdbende/Sun-Valley-ttk-theme), recoloured: greys take Vizcraft's blue-grey and the blue accent becomes magenta. Corners are redrawn rounder for the screen's scale.
-- **Dependencies:** none, apart from `numpy` and `Pillow` for the rounded corners. Without them it falls back to Sun Valley's small corners.
-- **Extra styles:** `Accent.TButton`, `Switch.TCheckbutton`, `Toggle.TButton`, `Card.TFrame`.
+The base is [Sun Valley](https://github.com/rdbende/Sun-Valley-ttk-theme), recoloured: greys take Vizcraft's blue-grey and the blue accent becomes magenta. On top of it, `vizcraft_ttk` draws Vizcraft's own widgets with Pillow from the palette, at the screen's scale, so they stay sharp at 100-200 %:
+- **Buttons:** `Primary.TButton` has the magenta gradient with a soft glow. `Secondary.TButton` is the magenta outline. Both are 10 px rounded rectangles with hover, pressed, focus (cyan ring) and disabled states.
+- **Cards:** `vizcraft_ttk.card(parent)` makes a nested card, and `card(parent, active=True)` adds the gradient outline and glow. The helper sets the inner padding, since ttk frames only take it from the widget.
+- **Pills:** `Pill.TRadiobutton` for tabs and filters; the selected one gets the gradient outline. `Segment.TFrame` + `Segment.TRadiobutton` make the EN / PL switch; the selected option is magenta.
+- **Tags:** `Tag.TLabel`, `Tag.Cyan.TLabel`, `Tag.Green.TLabel`, `Tag.Amber.TLabel`. On a card, use the `Card.Tag.*` versions.
+- **Progress bar:** the default `Horizontal.TProgressbar` gets the brand gradient on a pill track.
+- **Text:** `Title.TLabel` (magenta, Space Grotesk), `Display.TLabel`, `Muted.TLabel`, `Faint.TLabel`. On cards: `Card.TLabel`, `Card.Muted.TLabel`, `Card.Kpi.TLabel`, `Card.Positive.TLabel`, `Card.Negative.TLabel`. Plus `vizcraft_ttk.underline(parent)`, the gradient bar under a section title.
+- **Fonts:** Inter and Space Grotesk are bundled in `tk/vizcraft_ttk/fonts` (SIL OFL 1.1) and registered for your process only (Windows, Linux, macOS). Nothing is installed, and Tk's default font becomes Inter.
+- **Dependencies:** `numpy` and `Pillow` for the drawn widgets and rounded corners. Without them you get the recoloured Sun Valley widgets and flat fallbacks.
+- **Still there:** Sun Valley's `Accent.TButton`, `Switch.TCheckbutton` and `Toggle.TButton`. Entries, comboboxes, sliders, checkboxes and trees keep their recoloured Sun Valley look.
+- **Not in Tk:** the rotating highlight is a still gradient outline here, and pills have no count badge.
 - **Colours:** `vizcraft_ttk.COLORS["dark"]` and `["light"]` hold the palette for your own canvases.
 - **Demo:** `python tk/demo.py` or `python tk/demo.py light`.
 
@@ -206,7 +223,7 @@ The colour cycle is the four chart series in order. For an Other series, use the
 2. Run `python build.py`. It uses only the standard library.
 3. Run `python build.py --check` to confirm the generated files match the tokens. CI can use it too.
 
-The Tk theme in `tk/` is the exception: its colours are baked into Sun Valley's sprite sheets, recoloured by `tk/make_tk_theme.py` (needs `sv-ttk`, `numpy` and `pillow`).
+The Tk theme in `tk/` is the exception. Its base colours are baked into Sun Valley's sprite sheets, recoloured by `tk/make_tk_theme.py` (needs `sv-ttk`, `numpy` and `pillow`). The Vizcraft widgets read `tk/vizcraft_ttk/palette.py`, which `build.py` generates like everything else.
 
 ## How it was checked
 
@@ -216,7 +233,7 @@ The Tk theme in `tk/` is the exception: its colours are baked into Sun Valley's 
 | Tailwind v3 (3.4.17) | Built with the preset; generated classes inspected. |
 | Tailwind v4 (4.1.11) | Built with the CSS; generated classes inspected. |
 | Power BI | Valid JSON with the same property names as the GlowJob theme, which was validated against Microsoft's schema. Not opened in Power BI Desktop. |
-| Tk | Rendered with Tk 8.6 under Xvfb (screenshots above). |
+| Tk | Rendered with Tk 8.6 under Xvfb at 100 % and 200 % (screenshots above). |
 | Qt | Rendered with PySide6 6.12 (screenshots above). |
 | WPF | XAML is well-formed. Not rendered: no Windows was available. |
 | VS Code | Packaged with vsce 3.2.1. |
@@ -231,3 +248,4 @@ Copyright 2026 Vizcraft.pl Jacek Jabłonowski, licensed under the [Apache Licens
 "Vizcraft" and the Bar V logo are trademarks of Vizcraft.pl Jacek Jabłonowski and are not licensed under Apache-2.0.
 
 The Tk theme in `tk/vizcraft_ttk/tcl` is a modified version of the Sun Valley ttk theme by rdbende. Sun Valley is under the MIT licence; see [NOTICE](NOTICE).
+The fonts in `tk/vizcraft_ttk/fonts` (Inter, Space Grotesk) are under the SIL Open Font License 1.1.
