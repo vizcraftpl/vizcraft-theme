@@ -1,0 +1,36 @@
+# Vizcraft theme - generated from tokens.json by build.py, do not edit by hand.
+# matplotlib:  plt.style.use("path/to/vizcraft-dark.mplstyle")
+# Series follow the fixed order magenta, cyan, amber, green; use #8B949E for Other.
+figure.facecolor: 0D1117
+figure.edgecolor: 0D1117
+savefig.facecolor: 0D1117
+savefig.edgecolor: 0D1117
+axes.facecolor: 1C2128
+axes.edgecolor: 30363D
+axes.labelcolor: 8B949E
+axes.titlecolor: E6EDF3
+axes.titleweight: semibold
+axes.titlelocation: left
+axes.grid: True
+axes.grid.axis: y
+axes.axisbelow: True
+axes.spines.top: False
+axes.spines.right: False
+axes.prop_cycle: cycler('color', ['E91E8C', '00A5BB', 'C78B18', '4CAF7A'])
+grid.color: 30363D
+grid.linewidth: 0.8
+xtick.color: 828B95
+ytick.color: 828B95
+xtick.labelcolor: 828B95
+ytick.labelcolor: 828B95
+text.color: E6EDF3
+legend.facecolor: 161B22
+legend.edgecolor: 30363D
+legend.labelcolor: 8B949E
+legend.framealpha: 1
+patch.edgecolor: 1C2128
+lines.linewidth: 2
+lines.markersize: 8
+image.cmap: magma
+font.family: sans-serif
+font.sans-serif: Inter, Segoe UI, DejaVu Sans, Arial, sans-serif

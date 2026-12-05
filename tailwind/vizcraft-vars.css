@@ -1,0 +1,58 @@
+/* Vizcraft theme - generated from tokens.json by build.py, do not edit by hand.
+   Tailwind CSS v3: the colour variables the preset points at. Load once, e.g. @import "./vizcraft-vars.css"; */
+:root, [data-theme="dark"] {
+  --vz-tw-bg: #0D1117;
+  --vz-tw-surface: #161B22;
+  --vz-tw-surface-hi: #1C2128;
+  --vz-tw-surface-top: #262C36;
+  --vz-tw-border: #30363D;
+  --vz-tw-control-border: #828B95;
+  --vz-tw-text: #E6EDF3;
+  --vz-tw-muted: #8B949E;
+  --vz-tw-faint: #828B95;
+  --vz-tw-magenta: #AD1457;
+  --vz-tw-magenta-text: #F0479F;
+  --vz-tw-magenta-bright: #E91E8C;
+  --vz-tw-magenta-button: #C2185B;
+  --vz-tw-magenta-deep: #880E4F;
+  --vz-tw-cyan: #00BCD4;
+  --vz-tw-green: #3FB950;
+  --vz-tw-amber: #D29922;
+  --vz-tw-focus: #00BCD4;
+  --vz-tw-positive: #3FB950;
+  --vz-tw-negative: #FF7B72;
+  --vz-tw-on-accent: #FFFFFF;
+  --vz-data-1: #E91E8C;
+  --vz-data-2: #00A5BB;
+  --vz-data-3: #C78B18;
+  --vz-data-4: #4CAF7A;
+  --vz-data-5: #8B949E;
+}
+[data-theme="light"] {
+  --vz-tw-bg: #F6F8FA;
+  --vz-tw-surface: #FFFFFF;
+  --vz-tw-surface-hi: #F6F8FA;
+  --vz-tw-surface-top: #EAEEF2;
+  --vz-tw-border: #D0D7DE;
+  --vz-tw-control-border: #656D76;
+  --vz-tw-text: #1F2328;
+  --vz-tw-muted: #59636E;
+  --vz-tw-faint: #656D76;
+  --vz-tw-magenta: #AD1457;
+  --vz-tw-magenta-text: #AD1457;
+  --vz-tw-magenta-bright: #C2185B;
+  --vz-tw-magenta-button: #C2185B;
+  --vz-tw-magenta-deep: #880E4F;
+  --vz-tw-cyan: #007A87;
+  --vz-tw-green: #1A7F37;
+  --vz-tw-amber: #9A6700;
+  --vz-tw-focus: #007A87;
+  --vz-tw-positive: #1A7F37;
+  --vz-tw-negative: #CF222E;
+  --vz-tw-on-accent: #FFFFFF;
+  --vz-data-1: #C2185B;
+  --vz-data-2: #0090A0;
+  --vz-data-3: #A86F00;
+  --vz-data-4: #2E9A5E;
+  --vz-data-5: #8C959F;
+}

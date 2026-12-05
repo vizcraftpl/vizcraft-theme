@@ -1,0 +1,95 @@
+// Vizcraft theme - generated from tokens.json by build.py, do not edit by hand.
+// Use: @use "vizcraft" as vz;  then vz.color("magenta-text"), vz.color("surface", light), @include vz.highlight-border;
+@use "sass:map";
+
+$vz-themes: (
+  "dark": (
+    "bg": #0D1117,
+    "surface": #161B22,
+    "surface-hi": #1C2128,
+    "surface-top": #262C36,
+    "border": #30363D,
+    "control-border": #828B95,
+    "text": #E6EDF3,
+    "muted": #8B949E,
+    "faint": #828B95,
+    "magenta": #AD1457,
+    "magenta-text": #F0479F,
+    "magenta-bright": #E91E8C,
+    "magenta-button": #C2185B,
+    "magenta-deep": #880E4F,
+    "cyan": #00BCD4,
+    "green": #3FB950,
+    "amber": #D29922,
+    "focus": #00BCD4,
+    "positive": #3FB950,
+    "negative": #FF7B72,
+    "on-accent": #FFFFFF
+  ),
+  "light": (
+    "bg": #F6F8FA,
+    "surface": #FFFFFF,
+    "surface-hi": #F6F8FA,
+    "surface-top": #EAEEF2,
+    "border": #D0D7DE,
+    "control-border": #656D76,
+    "text": #1F2328,
+    "muted": #59636E,
+    "faint": #656D76,
+    "magenta": #AD1457,
+    "magenta-text": #AD1457,
+    "magenta-bright": #C2185B,
+    "magenta-button": #C2185B,
+    "magenta-deep": #880E4F,
+    "cyan": #007A87,
+    "green": #1A7F37,
+    "amber": #9A6700,
+    "focus": #007A87,
+    "positive": #1A7F37,
+    "negative": #CF222E,
+    "on-accent": #FFFFFF
+  )
+) !default;
+$vz-data-colors: (
+  "dark": (#E91E8C, #00A5BB, #C78B18, #4CAF7A, #8B949E),
+  "light": (#C2185B, #0090A0, #A86F00, #2E9A5E, #8C959F)
+) !default;
+$vz-radius-sm: 6px !default;
+$vz-radius-control: 10px !default;
+$vz-radius-card: 12px !default;
+$vz-radius-panel: 24px !default;
+$vz-radius-pill: 999px !default;
+$vz-font-display: "Space Grotesk", "Segoe UI", system-ui, sans-serif !default;
+$vz-font-sans: Inter, "Segoe UI", system-ui, -apple-system, sans-serif !default;
+$vz-font-mono: ui-monospace, "Cascadia Mono", Consolas, Menlo, monospace !default;
+
+@function color($name, $theme: "dark") {
+  @return map.get(map.get($vz-themes, $theme), $name);
+}
+
+// the brand gradients
+@function brand-gradient($theme: "dark", $angle: 90deg) {
+  @return linear-gradient($angle, color("magenta-bright", $theme), color("cyan", $theme));
+}
+@function button-gradient($theme: "dark") {
+  @return linear-gradient(135deg, color("magenta-button", $theme), color("magenta", $theme) 55%, color("magenta-deep", $theme));
+}
+
+// a gradient outline on any rounded box (the active-item look, without the rotation)
+@mixin highlight-border($fill: color("surface-hi"), $theme: "dark", $width: 1.5px) {
+  border: $width solid transparent;
+  background: linear-gradient($fill, $fill) padding-box,
+    linear-gradient(135deg, color("magenta-bright", $theme), color("cyan", $theme), color("amber", $theme)) border-box;
+}
+
+@mixin card($theme: "dark") {
+  background: color("surface-hi", $theme);
+  border: 1px solid color("border", $theme);
+  border-radius: $vz-radius-card;
+}
+
+@mixin panel($theme: "dark") {
+  background: color("surface", $theme);
+  border: 1px solid color("border", $theme);
+  border-radius: $vz-radius-panel;
+}

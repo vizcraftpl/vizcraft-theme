@@ -1,0 +1,231 @@
+# Vizcraft theme
+
+Night, glass and magenta, in dark and light: the look of [vizcraft.pl](https://vizcraftpl.github.io), packaged for the
+web, data tools and desktop and mobile GUI frameworks.
+
+![The theme in CSS, dark and light](preview/img/css.png)
+
+Every format is generated from one file, [`tokens.json`](tokens.json), so the colours, corner sizes and fonts match
+everywhere. Every format has both themes: **dark** (the default, for screens) and **light** (for print, PDFs and decks).
+The values match the Vizcraft design system in [vizcraftpl/design-systems](https://github.com/vizcraftpl/design-systems/tree/main/vizcraft).
+
+| Format | File | Use it |
+|---|---|---|
+| CSS | [`css/vizcraft.css`](css/vizcraft.css) | Link it and add `class="vz"` to `<body>`. `data-theme="light"` on any element switches it to light. |
+| SCSS | [`scss/_vizcraft.scss`](scss/_vizcraft.scss) | `@use "vizcraft" as vz;` gives you `vz.color("magenta-text", "light")`, gradient functions and `card`, `panel` and `highlight-border` mixins. |
+| Tailwind CSS v3 | [`tailwind/vizcraft-preset.js`](tailwind/vizcraft-preset.js) | `presets: [require('./vizcraft-preset.js')]`, plus [`vizcraft-vars.css`](tailwind/vizcraft-vars.css) for the colour variables. |
+| Tailwind CSS v4 | [`tailwind/vizcraft.css`](tailwind/vizcraft.css) | `@import "./vizcraft.css";` after `@import "tailwindcss";` |
+| Power BI | [`powerbi/`](powerbi) | View › Themes › Browse for themes: `Vizcraft-Dark.json` or `Vizcraft-Light.json`. |
+| Tkinter / ttk | [`tk/vizcraft_ttk/`](tk/vizcraft_ttk) | `vizcraft_ttk.set_theme(root)` or `set_theme(root, "light")` |
+| Qt Widgets | [`qt/`](qt) | `app.setStyleSheet(...)` with `vizcraft-dark.qss` or `vizcraft-light.qss`, for PySide, PyQt or C++. |
+| WPF | [`wpf/`](wpf) | Merge `VizcraftDark.xaml` or `VizcraftLight.xaml` into `App.xaml`. |
+| Jetpack Compose | [`compose/VizcraftTheme.kt`](compose/VizcraftTheme.kt) | `VizcraftTheme(darkTheme = isSystemInDarkTheme()) { ... }` |
+| Flutter | [`flutter/vizcraft_theme.dart`](flutter/vizcraft_theme.dart) | `MaterialApp(theme: vizcraftLightTheme(), darkTheme: vizcraftDarkTheme())` |
+| VS Code | [`vscode/`](vscode) | One extension with Vizcraft Dark and Vizcraft Light. |
+| matplotlib | [`matplotlib/`](matplotlib) | `plt.style.use(".../vizcraft-dark.mplstyle")` or `vizcraft-light.mplstyle` |
+| Design tokens | [`tokens.json`](tokens.json) | W3C design-tokens format, for Figma Tokens / Style Dictionary. |
+
+## Palette
+
+| Token | Dark | Light | Used for |
+|---|---|---|---|
+| `bg` | `#0D1117` | `#F6F8FA` | Page and app background |
+| `surface` | `#161B22` | `#FFFFFF` | Panels, cards, sections |
+| `surfaceHi` | `#1C2128` | `#F6F8FA` | Anything nested in a panel: cards, KPI tiles, charts, inputs |
+| `surfaceTop` | `#262C36` | `#EAEEF2` | Hover, pressed, menus, popovers |
+| `border` | `#30363D` | `#D0D7DE` | Panel and card borders, dividers |
+| `controlBorder` | `#828B95` | `#656D76` | Input outlines |
+| `text` | `#E6EDF3` | `#1F2328` | Body text |
+| `muted` | `#8B949E` | `#59636E` | Secondary text |
+| `faint` | `#828B95` | `#656D76` | Dates, axis labels, placeholders |
+| `magenta` | `#AD1457` | `#AD1457` | Brand fill: badges, selected items, lines |
+| `magentaText` | `#F0479F` | `#AD1457` | Links, section titles, the secondary button |
+| `magentaBright` | `#E91E8C` | `#C2185B` | Gradient stops, graphics only |
+| `cyan` / `green` / `amber` | `#00BCD4` / `#3FB950` / `#D29922` | `#007A87` / `#1A7F37` / `#9A6700` | Accents 2-4 |
+| `focus` | `#00BCD4` | `#007A87` | Keyboard focus ring only |
+| `positive` / `negative` | `#3FB950` / `#FF7B72` | `#1A7F37` / `#CF222E` | Status, always with ▲ / ▼ / ✕ and a word |
+
+- **Contrast:** every text colour passes 4.5:1 on `bg`, `surface` and `surfaceHi` in its theme. White on `magenta` is 6.9:1.
+- **Gradients:**
+  - Brand: `magentaBright → cyan`, left to right. Used on the section underline, timeline and progress bars.
+  - Button: `magentaButton → magenta → magentaDeep` at 135°. Used on the primary button.
+  - Highlight: `magentaBright → cyan → amber`. On the web it's the rotating border of the active item; elsewhere it's a still outline.
+- **Chart series**, in fixed order (the 5th is Other):
+  - Dark: `#E91E8C #00A5BB #C78B18 #4CAF7A #8B949E`.
+  - Light: `#C2185B #0090A0 #A86F00 #2E9A5E #8C959F`.
+  - Both were checked for colour-blind separation. The closest pair needs a legend and direct labels, so always use them.
+- **Heatmaps:** a five-step magenta ramp, low to high.
+  - Dark: `#8A2F60` to `#FBB6D5`.
+  - Light: `#EE8DBA` to `#6A0B34`.
+- **Corner radius:**
+  - 6 px: bars and underlines.
+  - 10 px: buttons and inputs.
+  - 12 px: cards.
+  - 24 px: panels.
+  - Pill: tabs, tags, badges and nav. Pills are filters and labels, never actions.
+- **Fonts:** Space Grotesk for headings and numbers, Inter for everything else (both Google Fonts), with system fallbacks.
+
+## The formats
+
+### CSS
+
+```html
+<link rel="stylesheet" href="css/vizcraft.css">
+<body class="vz">                      <!-- dark; add data-theme="light" to <html> or any container for light -->
+  <section class="vz-panel">
+    <h2 class="vz-section-title">Projects</h2><div class="vz-underline"></div>
+    <div class="vz-card vz-kpi vz-active">…</div>
+    <button class="vz-btn vz-btn-primary">Download CV</button>
+    <button class="vz-btn vz-btn-secondary">Open portfolio</button>
+  </section>
+</body>
+```
+
+- **Components:**
+  - Surfaces: `vz-panel`, `vz-card`.
+  - The active highlight: `vz-active`, `aria-selected` tabs, `aria-current` cards and nav links. It's a rotating gradient border with a breathing glow, and it stops under reduced motion.
+  - Buttons: `vz-btn-primary`, `vz-btn-secondary`.
+  - Pills: `vz-tab` + `vz-badge`, `vz-nav`, `vz-segment`, `vz-tag` (`--cyan`, `--green`, `--amber`).
+  - Fields: `vz-field`, `vz-input`.
+  - Data: `vz-kpi`, `vz-table`, `vz-progress__track` / `__fill`, `vz-legend`, `vz-bar`, `vz-tooltip`.
+  - Content: `vz-section-title`, `vz-underline`, `vz-timeline`.
+- **Variables:** every colour is a CSS variable, for example `--vz-magenta-text`, and so are the chart colours (`--vz-data-1…5`, `--vz-seq-1…5`). There are also `--vz-radius-*`, `--vz-space-*` and the glow shadows.
+- **Fonts:** the file imports Space Grotesk and Inter from Google Fonts. Remove the `@import` line if you host them yourself.
+- **Live demo:** [`preview/index.html`](preview/index.html).
+
+### Tailwind CSS
+
+The classes are the same in v3 and v4, and they follow the theme because they read CSS variables:
+- Colours: `bg-vz-surface`, `text-vz-magenta-text`, `border-vz-border`.
+- Chart colours: `bg-vz-data-1` … `bg-vz-data-5`.
+- Shape and effects: `rounded-vz-card`, `bg-vz-brand`, `bg-vz-button`, `shadow-vz-glow`.
+- Fonts: `font-vz`, `font-vz-display`.
+
+### Power BI
+
+Power BI Desktop: **View › Themes › Browse for themes** and pick `powerbi/Vizcraft-Dark.json` or `Vizcraft-Light.json`. Each theme sets these:
+- **Page:** background, and cards with 12 px corners.
+- **Charts:** the series colours in order, and the magenta ramp for colour scales.
+- **Tables and matrices:** colours for rows, headers and totals.
+- **Text:** the classes for titles, headers and labels (Segoe UI, since Power BI has no Inter by default).
+
+### Tkinter / ttk
+
+![Tk, dark and light](preview/img/tk-dark.png) ![](preview/img/tk-light.png)
+
+```python
+import tkinter as tk
+import vizcraft_ttk                 # copy tk/vizcraft_ttk next to your code
+
+vizcraft_ttk.enable_dpi_awareness()  # Windows: sharp at 125-200 %
+root = tk.Tk()
+vizcraft_ttk.set_theme(root)         # or set_theme(root, "light"); call again to switch
+```
+
+It's based on [Sun Valley](https://github.com/rdbende/Sun-Valley-ttk-theme), recoloured: greys take Vizcraft's blue-grey and the blue accent becomes magenta. Corners are redrawn rounder for the screen's scale.
+- **Dependencies:** none, apart from `numpy` and `Pillow` for the rounded corners. Without them it falls back to Sun Valley's small corners.
+- **Extra styles:** `Accent.TButton`, `Switch.TCheckbutton`, `Toggle.TButton`, `Card.TFrame`.
+- **Colours:** `vizcraft_ttk.COLORS["dark"]` and `["light"]` hold the palette for your own canvases.
+- **Demo:** `python tk/demo.py` or `python tk/demo.py light`.
+
+### Qt Widgets
+
+![Qt, dark and light](preview/img/qt-dark.png) ![](preview/img/qt-light.png)
+
+```python
+QDir.addSearchPath("vizcraft", "path/to/qt/icons/dark")           # checkbox tick and drop-down arrow
+app.setStyleSheet(Path("path/to/qt/vizcraft-dark.qss").read_text(encoding="utf-8"))
+button.setProperty("primary", True)                                # the gradient button
+```
+
+- **Buttons:** a plain `QPushButton` is the secondary (outline) button. Set the `primary` property for the gradient one.
+- **Properties:** `card` and `active` on a `QFrame`, and `title` or `muted` on a `QLabel`.
+- It works with PySide6, PyQt and C++ Qt. To see it, run `python qt/demo.py [light]` (needs PySide6).
+
+### WPF
+
+Add one of the two files to `App.xaml`. To switch themes, swap the file:
+
+```xml
+<Application.Resources>
+  <ResourceDictionary>
+    <ResourceDictionary.MergedDictionaries>
+      <ResourceDictionary Source="VizcraftDark.xaml"/>
+    </ResourceDictionary.MergedDictionaries>
+  </ResourceDictionary>
+</Application.Resources>
+```
+
+- **Styled by default:** `Button` (the outline style), `TextBox`, `CheckBox`, `ProgressBar`, `ToolTip` and `ComboBox` (colours only).
+- **Named styles:** `VzPrimaryButton`, `VzCard` and `VzActiveCard` (both `Border`), `VzToggle` (a `ToggleButton` pill), `VzMuted` and `VzTitle` (both `TextBlock`).
+- **Brushes:** `VzMagentaBrush`, `VzButtonBrush`, `VzBrandBrush`, `VzHighlightBrush` and the rest of the palette.
+- **Demo without building:** `powershell -STA -File wpf\Demo.ps1 [-Light]`.
+
+### Jetpack Compose
+
+Copy `compose/VizcraftTheme.kt` into your app and change its `package` line. It gives you:
+- **`VizcraftTheme(darkTheme) { }`:** Material 3 colour schemes for both themes, and shapes.
+- **`VizcraftDark` / `VizcraftLight`:** the colours, chart lists and gradient brushes. Inside the theme, `LocalVizcraft.current` gives you the active one.
+- **Components:** `PrimaryButton`, `SecondaryButton` and `VizcraftCard(active)`.
+
+### Flutter
+
+```dart
+import 'vizcraft_theme.dart';
+MaterialApp(theme: vizcraftLightTheme(), darkTheme: vizcraftDarkTheme(), themeMode: ThemeMode.dark, home: ...);
+```
+
+- **Themes:** Material 3 `ThemeData` that covers cards, buttons, inputs, sliders, progress bars, chips and tooltips.
+- **Colours:** `VizcraftDark` and `VizcraftLight`, with their gradients.
+- **Widget:** `PrimaryButton`.
+- **Version:** needs Flutter 3.27 or later.
+
+### VS Code
+
+Run `npx @vscode/vsce package` in `vscode/`, then install the `.vsix` it makes. You get two themes, Vizcraft Dark and Vizcraft Light. Colours in code:
+- Keywords magenta.
+- Strings cyan.
+- Numbers amber.
+- Types green.
+- Functions violet.
+- Comments faint grey.
+
+### matplotlib
+
+![matplotlib, dark and light](preview/img/mpl.png)
+
+```python
+plt.style.use("path/to/matplotlib/vizcraft-dark.mplstyle")   # or vizcraft-light.mplstyle
+```
+
+The colour cycle is the four chart series in order. For an Other series, use the 5th colour from `tokens.json`.
+
+## Changing the theme
+
+1. Edit `tokens.json`.
+2. Run `python build.py`. It uses only the standard library.
+3. Run `python build.py --check` to confirm the generated files match the tokens. CI can use it too.
+
+The Tk theme in `tk/` is the exception: its colours are baked into Sun Valley's sprite sheets, recoloured by `tk/make_tk_theme.py` (needs `sv-ttk`, `numpy` and `pillow`).
+
+## How it was checked
+
+| Format | Check |
+|---|---|
+| CSS | Rendered in Chromium (Playwright): [`preview/index.html`](preview/index.html), screenshot above. |
+| Tailwind v3 (3.4.17) | Built with the preset; generated classes inspected. |
+| Tailwind v4 (4.1.11) | Built with the CSS; generated classes inspected. |
+| Power BI | Valid JSON with the same property names as the GlowJob theme, which was validated against Microsoft's schema. Not opened in Power BI Desktop. |
+| Tk | Rendered with Tk 8.6 under Xvfb (screenshots above). |
+| Qt | Rendered with PySide6 6.12 (screenshots above). |
+| WPF | XAML is well-formed. Not rendered: no Windows was available. |
+| VS Code | Packaged with vsce 3.2.1. |
+| matplotlib | Rendered with matplotlib 3.11 (screenshot above). |
+| Compose | Not compiled: no Android toolchain was available. |
+| Flutter | Not compiled: no Flutter SDK was available. |
+
+## Licence
+
+Copyright 2026 Vizcraft.pl Jacek Jabłonowski, licensed under the [Apache License 2.0](LICENSE).
+
+The Tk theme in `tk/vizcraft_ttk/tcl` is a modified version of the Sun Valley ttk theme by rdbende. Sun Valley is under the MIT licence; see [NOTICE](NOTICE).

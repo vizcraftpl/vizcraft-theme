@@ -1,0 +1,32 @@
+{
+  "name": "vizcraft-theme",
+  "displayName": "Vizcraft Theme",
+  "description": "Night, glass and magenta, in dark and light: the Vizcraft theme.",
+  "version": "1.0.0",
+  "publisher": "vizcraftpl",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/vizcraftpl/vizcraft-theme"
+  },
+  "engines": {
+    "vscode": "^1.70.0"
+  },
+  "categories": [
+    "Themes"
+  ],
+  "contributes": {
+    "themes": [
+      {
+        "label": "Vizcraft Dark",
+        "uiTheme": "vs-dark",
+        "path": "./themes/vizcraft-dark-color-theme.json"
+      },
+      {
+        "label": "Vizcraft Light",
+        "uiTheme": "vs",
+        "path": "./themes/vizcraft-light-color-theme.json"
+      }
+    ]
+  }
+}
