@@ -1,0 +1,47 @@
+/* Vizcraft theme for Grafana (dark). Loaded after Grafana's own CSS. */
+/* tokens: same names and values as the vizcraft-theme (dark) */
+:root{
+  --vz-bg:#0D1117; --vz-surface-1:rgb(22 27 34 / .65); --vz-surface-2:rgb(255 255 255 / .04); --vz-surface-1-solid:#161B22; --vz-surface-2-solid:#1C2128;
+  --vz-border:rgb(255 255 255 / .07); --vz-text:#E6EDF3; --vz-text-muted:#8B949E; --vz-text-faint:#828B95;
+  --vz-magenta:#AD1457; --vz-magenta-text:#F0479F; --vz-magenta-bright:#E91E8C; --vz-magenta-button:#C2185B; --vz-magenta-deep:#880E4F; --vz-cyan:#00BCD4; --vz-green:#3FB950; --vz-amber:#D29922;
+  --vz-magenta-tint:rgb(173 20 87 / .15); --vz-magenta-line:rgb(173 20 87 / .3); --vz-cyan-tint:rgb(0 188 212 / .15); --vz-cyan-line:rgb(0 188 212 / .3);
+  --vz-panel-highlight:inset 0 1px 0 rgb(255 255 255 / .05);
+  --vz-glow-active-a:0 0 18px -6px rgb(233 30 140 / .55), inset 0 0 24px 2px rgb(173 20 87 / .14);
+  --vz-glow-button:0 0 18px -2px rgb(233 30 140 / .45);
+  --vz-radius-control:10px; --vz-radius-card:12px; --vz-radius-panel:24px; --vz-radius-pill:999px; --vz-radius-sm:6px;
+  --vz-font-display:"Space Grotesk","Segoe UI",system-ui,sans-serif; --vz-font-sans:Inter,"Segoe UI",system-ui,sans-serif;
+}
+@property --vz-angle{syntax:"<angle>";initial-value:0deg;inherits:false}
+@keyframes vz-spin{to{--vz-angle:360deg}}
+html,body{background:var(--vz-bg)!important;color:var(--vz-text);font-family:var(--vz-font-sans)}
+/* the polygon backdrop from the website */
+body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 900' preserveAspectRatio='xMidYMid slice'%3E%3Cpolygon points='62,256 -10,148 48,32 178,24 250,132 192,248' fill='%23e91e8c' fill-opacity='.05' stroke='%23e91e8c' stroke-opacity='.28' stroke-width='1.5'/%3E%3Cpolygon points='483,163 377,163 345,62 430,0 516,63' fill='%2300bcd4' fill-opacity='.05' stroke='%2300bcd4' stroke-opacity='.28' stroke-width='1.5'/%3E%3Cpolygon points='732,78 882,63 969,185 908,322 758,337 671,215' fill='%23d29922' fill-opacity='.05' stroke='%23d29922' stroke-opacity='.28' stroke-width='1.5'/%3E%3Cpolygon points='1349,158 1202,209 1151,62 1298,11' fill='%23e91e8c' fill-opacity='.05' stroke='%23e91e8c' stroke-opacity='.28' stroke-width='1.5'/%3E%3Cpolygon points='1343,269 1439,166 1575,197 1617,331 1521,434 1385,403' fill='%2300bcd4' fill-opacity='.05' stroke='%2300bcd4' stroke-opacity='.28' stroke-width='1.5'/%3E%3Cpolygon points='154,590 113,406 276,311 416,436 341,608' fill='%23e91e8c' fill-opacity='.05' stroke='%23e91e8c' stroke-opacity='.28' stroke-width='1.5'/%3E%3Cpolygon points='763,599 575,629 643,451' fill='%2300bcd4' fill-opacity='.05' stroke='%2300bcd4' stroke-opacity='.28' stroke-width='1.5'/%3E%3Cpolygon points='830,472 922,329 1092,337 1170,488 1078,631 908,623' fill='%23d29922' fill-opacity='.05' stroke='%23d29922' stroke-opacity='.28' stroke-width='1.5'/%3E%3Cpolygon points='1477,663 1388,740 1288,678 1315,564 1432,555' fill='%23e91e8c' fill-opacity='.05' stroke='%23e91e8c' stroke-opacity='.28' stroke-width='1.5'/%3E%3Cpolygon points='10,829 71,670 230,731 169,890' fill='%2300bcd4' fill-opacity='.05' stroke='%2300bcd4' stroke-opacity='.28' stroke-width='1.5'/%3E%3Cpolygon points='676,884 553,969 417,906 404,756 527,671 663,734' fill='%23e91e8c' fill-opacity='.05' stroke='%23e91e8c' stroke-opacity='.28' stroke-width='1.5'/%3E%3Cpolygon points='1014,854 905,897 830,806 894,707 1007,737' fill='%2300bcd4' fill-opacity='.05' stroke='%2300bcd4' stroke-opacity='.28' stroke-width='1.5'/%3E%3Cpolygon points='1184,890 1306,700 1409,900' fill='%23d29922' fill-opacity='.05' stroke='%23d29922' stroke-opacity='.28' stroke-width='1.5'/%3E%3C/svg%3E") center/cover no-repeat}
+#reactRoot,.grafana-app,.main-view{position:relative;z-index:1}
+::selection{background:var(--vz-magenta-line)}
+:focus-visible{outline:2px solid var(--vz-cyan)!important;outline-offset:2px}
+/* top bar: glass with the brand underline */
+header{background:rgb(13 17 23 / .72)!important;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--vz-border)!important;position:relative}
+header::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:linear-gradient(90deg,var(--vz-magenta-bright),var(--vz-cyan));opacity:.9}
+button[class*="toolbar-button"]{border-radius:var(--vz-radius-control)!important;border:1px solid var(--vz-border)!important;background:var(--vz-surface-1)!important;color:var(--vz-text-muted)!important;transition:box-shadow .2s,color .2s,border-color .2s}
+button[class*="toolbar-button"]:hover{color:var(--vz-text)!important;border-color:var(--vz-magenta-line)!important;box-shadow:var(--vz-glow-button)}
+[data-testid="data-testid Edit dashboard button"]{background:linear-gradient(135deg,var(--vz-magenta-button),var(--vz-magenta) 55%,var(--vz-magenta-deep))!important;color:#fff!important;border:0!important;box-shadow:var(--vz-glow-button)}
+/* side menu */
+[data-testid="data-testid navigation mega-menu"]{background:rgb(13 17 23 / .85)!important;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-right:1px solid var(--vz-border)!important}
+/* panels: glass with 24px corners */
+section[data-testid^="data-testid Panel header"]{background:var(--vz-surface-1)!important;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid var(--vz-border)!important;border-radius:var(--vz-radius-panel)!important;box-shadow:var(--vz-panel-highlight)!important;transition:border-color .2s,box-shadow .2s}
+section[data-testid^="data-testid Panel header"]:hover{border-color:var(--vz-magenta-line)!important;box-shadow:var(--vz-panel-highlight),var(--vz-glow-active-a)!important}
+section[data-testid^="data-testid Panel header"] h2{position:relative;font-family:var(--vz-font-display)!important;font-size:12px!important;font-weight:700!important;letter-spacing:.06em;text-transform:uppercase;color:var(--vz-magenta-text)!important;padding-bottom:6px}
+section[data-testid^="data-testid Panel header"] h2::after{content:"";position:absolute;left:0;bottom:0;width:28px;height:2px;border-radius:var(--vz-radius-sm);background:linear-gradient(90deg,var(--vz-magenta-bright),var(--vz-cyan))}
+/* big numbers */
+[data-testid="data-testid panel content"] span{font-family:var(--vz-font-display)!important;font-weight:700}
+/* row titles are section titles */
+[data-testid^="data-testid dashboard-row-toggle-for-"]{font-family:var(--vz-font-display)!important;font-weight:700!important;letter-spacing:.04em;text-transform:uppercase;color:var(--vz-magenta-text)!important}
+/* dashboard links and variables: pills */
+[data-testid="data-testid Dashboard link"],[data-testid="data-testid Dashboard link dropdown"]{border-radius:var(--vz-radius-pill)!important;background:var(--vz-cyan-tint)!important;border:1px solid var(--vz-cyan-line)!important;color:var(--vz-cyan)!important;transition:box-shadow .2s}
+[data-testid="data-testid Dashboard link dropdown"]{background:var(--vz-magenta-tint)!important;border-color:var(--vz-magenta-line)!important;color:var(--vz-magenta-text)!important}
+[data-testid="data-testid Dashboard link"]:hover,[data-testid="data-testid Dashboard link dropdown"]:hover{box-shadow:var(--vz-glow-button)}
+[data-testid="data-testid template variable"] label{border-radius:var(--vz-radius-pill) 0 0 var(--vz-radius-pill)!important;background:var(--vz-surface-2)!important;color:var(--vz-text-muted)!important}
+/* tables */
+[role="columnheader"]{font-size:12px!important;letter-spacing:.04em;text-transform:uppercase;color:var(--vz-text-muted)!important}
+/* sticky variable and link bar */
+[class*="dashboard-controls"]{background:rgb(13 17 23 / .72)!important;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}

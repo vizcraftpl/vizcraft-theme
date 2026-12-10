@@ -23,6 +23,7 @@ The values match the Vizcraft design system in [vizcraftpl/design-systems](https
 | Flutter | [`flutter/vizcraft_theme.dart`](flutter/vizcraft_theme.dart) | `MaterialApp(theme: vizcraftLightTheme(), darkTheme: vizcraftDarkTheme())` |
 | VS Code | [`vscode/`](vscode) | One extension with Vizcraft Dark and Vizcraft Light. |
 | matplotlib | [`matplotlib/`](matplotlib) | `plt.style.use(".../vizcraft-dark.mplstyle")` or `vizcraft-light.mplstyle` |
+| Grafana | [`grafana/`](grafana) | Mount `vizcraft-theme-app/` as a Grafana plugin. Dark only. |
 | Design tokens | [`tokens.json`](tokens.json) | W3C design-tokens format, for Figma Tokens / Style Dictionary. |
 
 ## Palette
@@ -221,6 +222,25 @@ plt.style.use("path/to/matplotlib/vizcraft-dark.mplstyle")   # or vizcraft-light
 
 The colour cycle is the four chart series in order. For an Other series, use the 5th colour from `tokens.json`.
 
+### Grafana
+
+Grafana has no setting for custom CSS, so the theme ships as a small app plugin that preloads on every page and only adds its stylesheet. Grafana keeps its stock image.
+
+1. Mount or copy [`grafana/vizcraft-theme-app/`](grafana/vizcraft-theme-app) to `/var/lib/grafana/plugins/vizcraft-theme-app`.
+2. Copy [`grafana/vizcraft-theme.yaml`](grafana/vizcraft-theme.yaml) to Grafana's `provisioning/plugins/` to enable it.
+3. Allow the unsigned plugin and use the dark theme:
+
+```yaml
+GF_PLUGINS_ALLOW_LOADING_UNSIGNED_PLUGINS: vizcraft-theme-app
+GF_USERS_DEFAULT_THEME: dark
+```
+
+It gives glass panels with 24 px corners, Space Grotesk magenta titles with the magenta-to-cyan underline, pill dashboard links, a gradient Edit button and the polygon background. Fonts are bundled, so nothing loads from a CDN.
+
+- **Dark only:** no light version yet.
+- **Selectors:** it targets Grafana's `data-testid` attributes, which can change between Grafana versions. Written for Grafana 13.4.
+- **Cache:** after changing `vizcraft.css`, bump `?v=` in `module.js` so browsers fetch the new file.
+
 ## Changing the theme
 
 1. Edit `tokens.json`.
@@ -228,6 +248,8 @@ The colour cycle is the four chart series in order. For an Other series, use the
 3. Run `python build.py --check` to confirm the generated files match the tokens. CI can use it too.
 
 The Tk theme in `tk/` is the exception. Its base colours are baked into Sun Valley's sprite sheets, recoloured by `tk/make_tk_theme.py` (needs `sv-ttk`, `numpy` and `pillow`). The Vizcraft widgets read `tk/vizcraft_ttk/palette.py`, which `build.py` generates like everything else.
+
+The Grafana plugin is also an exception: `grafana/vizcraft-theme-app/vizcraft.css` is written by hand from the CSS tokens, so update it yourself when the tokens change.
 
 ## How it was checked
 
@@ -242,6 +264,7 @@ The Tk theme in `tk/` is the exception. Its base colours are baked into Sun Vall
 | WPF | XAML is well-formed. Not rendered: no Windows was available. |
 | VS Code | Packaged with vsce 3.2.1. |
 | matplotlib | Rendered with matplotlib 3.11 (screenshot above). |
+| Grafana | Stylesheet previewed live in Grafana 13.4. Plugin loading itself not yet confirmed on a running Grafana. |
 | Compose | Not compiled: no Android toolchain was available. |
 | Flutter | Not compiled: no Flutter SDK was available. |
 
@@ -252,4 +275,4 @@ Copyright 2026 Vizcraft.pl Jacek Jabłonowski, licensed under the [Apache Licens
 "Vizcraft" and the Bar V logo are trademarks of Vizcraft.pl Jacek Jabłonowski and are not licensed under Apache-2.0.
 
 The Tk theme in `tk/vizcraft_ttk/tcl` is a modified version of the Sun Valley ttk theme by rdbende. Sun Valley is under the MIT licence; see [NOTICE](NOTICE).
-The fonts in `tk/vizcraft_ttk/fonts` (Inter, Space Grotesk) are under the SIL Open Font License 1.1.
+The fonts in `tk/vizcraft_ttk/fonts` and `grafana/vizcraft-theme-app/fonts` (Inter, Space Grotesk) are under the SIL Open Font License 1.1.

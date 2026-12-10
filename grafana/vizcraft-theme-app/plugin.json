@@ -1,0 +1,16 @@
+{
+  "type": "app",
+  "id": "vizcraft-theme-app",
+  "name": "Vizcraft theme",
+  "preload": true,
+  "info": {
+    "description": "Loads the Vizcraft stylesheet into every Grafana page.",
+    "author": { "name": "vizcraft" },
+    "keywords": ["theme"],
+    "logos": { "small": "img/logo.svg", "large": "img/logo.svg" },
+    "version": "1.0.0",
+    "updated": "2026-12-10"
+  },
+  "includes": [],
+  "dependencies": { "grafanaDependency": ">=11.0.0", "plugins": [] }
+}

@@ -1,0 +1,6 @@
+# Grafana provisioning file: copy to <provisioning>/plugins/ to enable the Vizcraft theme for org 1.
+apiVersion: 1
+apps:
+  - type: vizcraft-theme-app
+    org_id: 1
+    disabled: false
